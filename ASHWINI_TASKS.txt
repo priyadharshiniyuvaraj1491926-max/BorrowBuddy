@@ -1,0 +1,34 @@
+BORROWBUDDY - TASK ASSIGNMENT
+MEMBER: ASHWINI
+ROLE: BACKEND / DATABASE / API
+
+RESPONSIBILITIES
+1. Set up the Python Flask backend application.
+2. Configure SQLite connection and database schema.
+3. Create user registration and login endpoints.
+4. Create item endpoints for listing, viewing, creating, updating, and deleting items.
+5. Create borrow-request endpoints and request status updates.
+6. Add server-side validation and consistent API error responses.
+7. Add backend tests for authentication, item permissions, and borrowing workflows.
+8. Document API routes and request/response formats for frontend integration.
+
+SUGGESTED FILE AREA
+backend/app/
+backend/tests/
+backend/requirements.txt
+
+ACCEPTANCE CRITERIA
+- Flask app starts using documented instructions.
+- Database tables and relationships are created reliably.
+- Passwords are stored as secure hashes, never plain text.
+- Protected endpoints require authentication.
+- Users cannot modify another user's items or requests without permission.
+- Invalid input returns clear 4xx responses.
+- Automated backend tests pass.
+
+WORKFLOW
+Branch: ashwini/backend-api
+Commit only backend, database, and API-related changes.
+Open a pull request to main for review.
+
+STATUS: NOT STARTED
