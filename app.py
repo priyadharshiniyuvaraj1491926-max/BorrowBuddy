@@ -1,4 +1,5 @@
 import os
+import re
 import secrets
 import sqlite3
 from functools import wraps
@@ -135,8 +136,9 @@ def create_app(test_config=None):
             name = request.form.get("name", "").strip()
             email = request.form.get("email", "").strip().lower()
             password = request.form.get("password", "")
-            if len(name) < 2 or "@" not in email or len(password) < 8:
-                flash("Enter a valid name and email, and use a password of at least 8 characters.", "error")
+            valid_email = bool(re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email))
+            if not 2 <= len(name) <= 80 or len(email) > 254 or not valid_email or not 12 <= len(password) <= 128:
+                flash("Enter a valid name and email, and use a password between 12 and 128 characters.", "error")
             else:
                 try:
                     db = get_db()
