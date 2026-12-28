@@ -36,7 +36,7 @@ Commit only frontend/template/style and UI test changes agreed by the team.
 Open a pull request to main for review.
 
 STATUS
-Completed on the Flask server-rendered no-API baseline: shared Jinja layout, navigation, home/auth/item/dashboard templates, responsive styling, real database-rendered records, standard HTML form submissions, and template/accessibility regression tests. Added keyboard skip navigation, visible focus indicators, and reduced-motion support. No fetch, Axios, REST API, or JSON API dependency is used. PR review and CI must pass before marking the work integrated.
+Completed on the Flask server-rendered no-API baseline: shared Jinja layout, navigation, home/auth/item/dashboard templates, responsive styling, real database-rendered records, standard HTML form submissions, and template/accessibility regression tests. Added keyboard skip navigation, visible focus indicators, and reduced-motion support. No fetch, Axios, REST API, or JSON API dependency is used. Integrated into main through PR #5. GitHub Actions Flask CI passed all 15 tests, including the new UI/template acceptance tests.
 
 MANDATORY PROJECT REQUIREMENT
 The team must complete at least 30 meaningful Git commits and 30 meaningful pull requests project-wide. No empty, duplicate, or artificial activity. Each PR must contain a genuine feature, fix, test, or documentation change and be reviewed.
