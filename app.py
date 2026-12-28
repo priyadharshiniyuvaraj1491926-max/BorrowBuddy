@@ -114,6 +114,21 @@ def create_app(test_config=None):
         ).fetchall()
         return render_template("index.html", featured=featured)
 
+    @app.get("/members/<int:user_id>")
+    def member_profile(user_id):
+        member = get_db().execute(
+            "SELECT id, name, created_at FROM users WHERE id = ?", (user_id,)
+        ).fetchone()
+        if not member:
+            abort(404)
+        listings = get_db().execute(
+            """SELECT id, title, description, category, status
+               FROM items WHERE owner_id = ? AND status = 'available'
+               ORDER BY created_at DESC""",
+            (user_id,),
+        ).fetchall()
+        return render_template("member_profile.html", member=member, listings=listings)
+
     @app.route("/register", methods=["GET", "POST"])
     def register():
         if request.method == "POST":
