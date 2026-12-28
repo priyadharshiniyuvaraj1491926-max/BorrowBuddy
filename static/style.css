@@ -23,3 +23,6 @@ button:disabled,.button[aria-disabled="true"]{opacity:.55;cursor:not-allowed}
 .status-available{background:#e3f3e8;color:#236344}
 .status-borrowed{background:#fff1d9;color:#805313}
 .status-unavailable{background:#f1eeee;color:#6d5555}
+
+
+.listing-count{font:600 14px 'DM Sans',sans-serif;color:#72847d;vertical-align:middle}
