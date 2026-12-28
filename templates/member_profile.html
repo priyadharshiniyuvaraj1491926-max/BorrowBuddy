@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}{{ member.name }} — BorrowBuddy{% endblock %}
+{% block content %}
+<section class="wrap page">
+  <p class="eyebrow">Community member</p>
+  <h1>{{ member.name }}</h1>
+  <p class="lead">Sharing useful things with the BorrowBuddy community.</p>
+  <h2>Available listings</h2>
+  {% if listings %}
+    <div class="item-grid">
+    {% for item in listings %}
+      <article class="item-card">
+        <p class="eyebrow">{{ item.category }}</p>
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.description or "No description provided." }}</p>
+        <span class="muted">{{ item.status|title }}</span>
+      </article>
+    {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty"><h3>No available listings</h3><p>This member has no items available to borrow right now.</p></div>
+  {% endif %}
+</section>
+{% endblock %}
