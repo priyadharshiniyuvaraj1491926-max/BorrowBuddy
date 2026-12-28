@@ -163,19 +163,38 @@ def create_app(test_config=None):
     def items():
         query = request.args.get("q", "").strip()
         category = request.args.get("category", "").strip()
-        sql = """SELECT items.*, users.name AS owner_name FROM items
-                 JOIN users ON users.id = items.owner_id WHERE items.status = 'available'"""
+        try:
+            page = max(1, int(request.args.get("page", "1")))
+        except ValueError:
+            page = 1
+        per_page = 9
+        where = " FROM items WHERE status = 'available'"
         params = []
         if query:
-            sql += " AND (items.title LIKE ? OR items.description LIKE ?)"
+            where += " AND (title LIKE ? OR description LIKE ?)"
             params.extend([f"%{query}%", f"%{query}%"])
         if category:
-            sql += " AND items.category = ?"
+            where += " AND category = ?"
             params.append(category)
-        sql += " ORDER BY items.created_at DESC"
-        rows = get_db().execute(sql, params).fetchall()
-        categories = get_db().execute("SELECT DISTINCT category FROM items ORDER BY category").fetchall()
-        return render_template("items.html", items=rows, categories=categories, query=query, category=category)
+        db = get_db()
+        total = db.execute("SELECT COUNT(*)" + where, params).fetchone()[0]
+        total_pages = max(1, (total + per_page - 1) // per_page)
+        page = min(page, total_pages)
+        rows = db.execute(
+            """SELECT items.*, users.name AS owner_name FROM items
+               JOIN users ON users.id = items.owner_id
+               WHERE items.status = 'available'
+               AND (? = '' OR items.title LIKE ? OR items.description LIKE ?)
+               AND (? = '' OR items.category = ?)
+               ORDER BY items.created_at DESC, items.id DESC LIMIT ? OFFSET ?""",
+            (query, f"%{query}%", f"%{query}%", category, category,
+             per_page, (page - 1) * per_page),
+        ).fetchall()
+        categories = db.execute("SELECT DISTINCT category FROM items ORDER BY category").fetchall()
+        return render_template(
+            "items.html", items=rows, categories=categories, query=query,
+            category=category, page=page, total_pages=total_pages, total_items=total,
+        )
 
     @app.get("/items/<int:item_id>")
     def item_detail(item_id):
