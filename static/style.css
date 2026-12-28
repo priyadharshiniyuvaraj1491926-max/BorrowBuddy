@@ -23,3 +23,8 @@ button:disabled,.button[aria-disabled="true"]{opacity:.55;cursor:not-allowed}
 .status-available{background:#e3f3e8;color:#236344}
 .status-borrowed{background:#fff1d9;color:#805313}
 .status-unavailable{background:#f1eeee;color:#6d5555}
+
+.status-pending{background:#fff1d9;color:#805313}
+.status-accepted{background:#e3f3e8;color:#236344}
+.status-rejected{background:#fce9e6;color:#943e32}
+.status-returned{background:#e9eff8;color:#3f5d82}
