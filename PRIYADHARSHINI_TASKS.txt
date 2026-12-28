@@ -31,3 +31,6 @@ Commit only frontend-related changes.
 Open a pull request to main for review.
 
 STATUS: NOT STARTED
+
+MANDATORY PROJECT REQUIREMENT
+The team must complete at least 30 meaningful Git commits and 30 pull requests for this project. These are project-wide minimum targets, not empty or duplicate activity. Every commit must contain a genuine, relevant change; every pull request must contain a meaningful feature, fix, test, or documentation contribution and be reviewed before merging.
