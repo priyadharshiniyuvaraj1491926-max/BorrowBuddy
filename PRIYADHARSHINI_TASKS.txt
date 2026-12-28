@@ -30,7 +30,25 @@ Branch: priya/frontend-ui
 Commit only frontend-related changes.
 Open a pull request to main for review.
 
-STATUS: NOT STARTED
+STATUS: IMPLEMENTED IN PR #1 (OPEN)
+
+IMPLEMENTED
+- React + Vite frontend setup and responsive layout.
+- Home page and main navigation.
+- Login and registration screens with validation and API calls.
+- Item search/listing screen with API-backed loading, error, and empty states.
+- Category filter for API-returned listings.
+- Unit tests for item response normalization and dashboard summary handling.
+- CI workflow runs unit tests and the production build without requiring a committed lockfile.
+- User dashboard connected to the documented API endpoint.
+- Shared API client and frontend setup/API contract documentation.
+- GitHub Actions frontend production-build workflow.
+
+PENDING DEPENDENCY
+- Confirm backend route/response contracts with Ashwini before end-to-end API verification.
+- Run and pass the GitHub Actions build; local build could not be run in this environment because network DNS was unavailable.
+
+PR: https://github.com/priyadharshiniyuvaraj1491926-max/BorrowBuddy/pull/1
 
 MANDATORY PROJECT REQUIREMENT
 The team must complete at least 30 meaningful Git commits and 30 pull requests for this project. These are project-wide minimum targets, not empty or duplicate activity. Every commit must contain a genuine, relevant change; every pull request must contain a meaningful feature, fix, test, or documentation contribution and be reviewed before merging.
