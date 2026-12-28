@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, Route, Routes, useNavigate } from 'react-router-dom';
 import { api } from './api.js';
+import { getDashboardSummary, normalizeItems } from './data.js';
 
 function Layout({ children }) {
   const [signedIn, setSignedIn] = useState(Boolean(localStorage.getItem('borrowbuddy_token')));
@@ -22,7 +23,7 @@ function Auth({ mode, onAuthenticated }) {
 }
 function Items() {
  const [items,setItems]=useState([]),[query,setQuery]=useState(''),[loading,setLoading]=useState(true),[error,setError]=useState('');
- async function load(term='') { setLoading(true);setError('');try { const data=await api.items(term);setItems(Array.isArray(data)?data:(data?.items||[])); } catch(e){setError(e.message);setItems([]);}finally{setLoading(false);} }
+ async function load(term='') { setLoading(true);setError('');try { const data=await api.items(term);setItems(normalizeItems(data)); } catch(e){setError(e.message);setItems([]);}finally{setLoading(false);} }
  useEffect(()=>{load();},[]);
  return <section className="page wrap"><p className="eyebrow">The community shelf</p><h1>Find your next <em>borrow.</em></h1><p className="lead">Search items shared by people around you.</p><form className="searchbar" onSubmit={e=>{e.preventDefault();load(query);}}><span>⌕</span><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search books, tools, sports gear…" aria-label="Search items"/><button className="button button-primary">Search</button></form>{loading?<p className="muted">Loading available items…</p>:error?<div className="notice" role="alert"><strong>Could not load items.</strong><p>{error}</p><button className="button button-quiet" onClick={()=>load(query)}>Try again</button></div>:items.length===0?<div className="empty-state"><span>⌂</span><h2>No items to show yet</h2><p>There are no matching listings from the server right now. Check back soon.</p></div>:<div className="item-grid">{items.map(item=><article className="item-card" key={item.id}><div className="item-visual">{item.image_url?<img src={item.image_url} alt={item.title}/>:<span>▧</span>}</div><div className="item-info"><p className="eyebrow">{item.category||'Shared item'}</p><h2>{item.title}</h2><p>{item.description}</p><small>{item.owner_name||'Community member'}</small></div></article>)}</div>}</section>;
 }
@@ -31,7 +32,7 @@ function Dashboard() {
  useEffect(()=>{api.dashboard().then(setData).catch(e=>setError(e.message));},[]);
  if(error)return <section className="page wrap"><div className="notice" role="alert"><h2>Dashboard unavailable</h2><p>{error}</p><p>Check that the backend API is running and its dashboard route is configured.</p></div></section>;
  if(!data)return <section className="page wrap"><p className="muted">Loading your dashboard…</p></section>;
- const user=data.user||data; const listings=data.listings||data.items||[]; const requests=data.requests||[];
+ const { user, listings, requests } = getDashboardSummary(data);
  return <section className="page wrap"><p className="eyebrow">Your BorrowBuddy</p><h1>Hello, {user.name||'there'}.</h1><p className="lead">Here’s a snapshot of your sharing activity.</p><div className="stats-grid"><div className="stat-card"><span>My listings</span><strong>{listings.length}</strong></div><div className="stat-card"><span>Borrow requests</span><strong>{requests.length}</strong></div></div><h2 className="section-heading">Your listed items</h2>{listings.length?<div className="simple-list">{listings.map(item=><div key={item.id}><strong>{item.title}</strong><span>{item.status||'Listed'}</span></div>)}</div>:<div className="empty-state"><h2>No listings yet</h2><p>Your items will appear here when you list them.</p></div>}</section>;
 }
 export default function App() {
