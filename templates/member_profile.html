@@ -5,6 +5,7 @@
   <p class="eyebrow">Community member</p>
   <h1>{{ member.name }}</h1>
   <p class="lead">Sharing useful things with the BorrowBuddy community.</p>
+  <p class="muted">Member since {{ member.created_at[:10] }}</p>
   <h2>Available listings</h2>
   {% if listings %}
     <div class="item-grid">
