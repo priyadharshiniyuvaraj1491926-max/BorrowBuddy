@@ -280,6 +280,24 @@ def create_app(test_config=None):
         flash("The listing was removed.", "success")
         return redirect(url_for("dashboard"))
 
+    @app.post("/items/<int:item_id>/availability")
+    @login_required
+    def item_availability(item_id):
+        db = get_db()
+        item = db.execute("SELECT * FROM items WHERE id = ?", (item_id,)).fetchone()
+        if not item:
+            abort(404)
+        if item["owner_id"] != get_current_user()["id"]:
+            abort(403)
+        if item["status"] == "borrowed":
+            flash("A borrowed item must be marked returned before changing availability.", "error")
+        else:
+            next_status = "unavailable" if item["status"] == "available" else "available"
+            db.execute("UPDATE items SET status = ? WHERE id = ?", (next_status, item_id))
+            db.commit()
+            flash("Listing is now " + next_status + ".", "success")
+        return redirect(url_for("dashboard"))
+
     @app.post("/items/<int:item_id>/request")
     @login_required
     def borrow_request(item_id):
