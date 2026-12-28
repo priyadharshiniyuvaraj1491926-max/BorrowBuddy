@@ -1,0 +1,106 @@
+import tempfile
+import unittest
+from pathlib import Path
+
+from app import create_app
+
+
+class BorrowBuddyTemplateTests(unittest.TestCase):
+    def setUp(self):
+        self.temp_dir = tempfile.TemporaryDirectory()
+        self.app = create_app({
+            "TESTING": True,
+            "SECRET_KEY": "template-test-secret",
+            "DATABASE": str(Path(self.temp_dir.name) / "ui-tests.sqlite"),
+        })
+        self.client = self.app.test_client()
+
+    def tearDown(self):
+        self.temp_dir.cleanup()
+
+    def csrf(self, client=None):
+        client = client or self.client
+        client.get("/")
+        with client.session_transaction() as session:
+            return session["_csrf_token"]
+
+    def register(self, client=None, name="Priya", email="priya@example.com"):
+        client = client or self.client
+        return client.post("/register", data={
+            "csrf_token": self.csrf(client),
+            "name": name,
+            "email": email,
+            "password": "securepass123",
+        }, follow_redirects=True)
+
+    def add_item(self, title, category, description="Community item"):
+        return self.client.post("/items/new", data={
+            "csrf_token": self.csrf(),
+            "title": title,
+            "category": category,
+            "description": description,
+        }, follow_redirects=True)
+
+    def test_public_pages_render_successfully(self):
+        for path in ("/", "/items", "/login", "/register"):
+            with self.subTest(path=path):
+                response = self.client.get(path)
+                self.assertEqual(response.status_code, 200)
+                self.assertIn(b"BorrowBuddy", response.data)
+
+    def test_homepage_shows_empty_state_then_real_database_listing(self):
+        empty = self.client.get("/")
+        self.assertIn(b"Be the first to share something", empty.data)
+        self.register()
+        self.add_item("Real Physics Book", "Books", "Semester reference")
+        response = self.client.get("/")
+        self.assertIn(b"Real Physics Book", response.data)
+        self.assertIn(b"Shared by Priya", response.data)
+        self.assertNotIn(b"Sample Item", response.data)
+
+    def test_item_search_and_category_filter_render_matching_records(self):
+        self.register()
+        self.add_item("Physics Reference Book", "Books", "First year notes")
+        self.add_item("Scientific Calculator", "Electronics", "Solar calculator")
+        response = self.client.get("/items?q=Physics&category=Books")
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(b"Physics Reference Book", response.data)
+        self.assertNotIn(b"Scientific Calculator", response.data)
+
+    def test_dashboard_shows_real_listing_and_empty_request_state(self):
+        self.register()
+        self.add_item("Borrowable Drawing Kit", "Art")
+        response = self.client.get("/dashboard")
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(b"Borrowable Drawing Kit", response.data)
+        self.assertIn(b"No borrow requests yet", response.data)
+
+    def test_signed_out_dashboard_redirects_to_login(self):
+        response = self.client.get("/dashboard")
+        self.assertEqual(response.status_code, 302)
+        self.assertIn("/login", response.headers["Location"])
+
+    def test_navigation_and_forms_use_regular_page_routes(self):
+        response = self.client.get("/")
+        self.assertIn(b'href="/items"', response.data)
+        login = self.client.get("/login")
+        self.assertIn(b'method="post"', login.data)
+        self.assertIn(b'name="csrf_token"', login.data)
+        self.assertIn(b'name="email"', login.data)
+
+    def test_shared_layout_has_skip_link_and_semantic_landmarks(self):
+        response = self.client.get("/")
+        self.assertIn(b'href="#main-content"', response.data)
+        self.assertIn(b'aria-label="Main navigation"', response.data)
+        self.assertIn(b'<main id="main-content">', response.data)
+
+    def test_styles_include_mobile_layout_and_keyboard_focus_support(self):
+        css = Path(__file__).resolve().parents[1] / "static" / "style.css"
+        content = css.read_text(encoding="utf-8")
+        self.assertIn("@media(max-width:760px)", content)
+        self.assertIn(":focus-visible", content)
+        self.assertIn("prefers-reduced-motion", content)
+
+
+if __name__ == "__main__":
+    unittest.main()
