@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}{{ item.title }} — BorrowBuddy{% endblock %}
+{% block content %}
+<section class="wrap page">
+  <a class="text-link" href="{{ url_for('items') }}">← Back to explore</a>
+  <article class="item-detail">
+    <p class="eyebrow">{{ item.category }}</p>
+    <h1>{{ item.title }}</h1>
+    <p class="lead">{{ item.description or "The owner has not added a description yet." }}</p>
+    <p class="muted">Shared by {{ item.owner_name }}</p>
+    <p><strong>Availability:</strong> {{ item.status|title }}</p>
+    {% if item.status == "available" and current_user and current_user.id != item.owner_id %}
+      <form method="post" action="{{ url_for('borrow_request', item_id=item.id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <button class="button" type="submit">Request to borrow</button>
+      </form>
+    {% elif item.status == "available" and not current_user %}
+      <a class="button" href="{{ url_for('login') }}">Log in to request</a>
+    {% elif current_user and current_user.id == item.owner_id %}
+      <a class="button" href="{{ url_for('item_edit', item_id=item.id) }}">Edit your listing</a>
+    {% else %}
+      <p>This item is currently unavailable.</p>
+    {% endif %}
+  </article>
+</section>
+{% endblock %}
