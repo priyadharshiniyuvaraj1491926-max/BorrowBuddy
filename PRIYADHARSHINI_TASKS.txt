@@ -1,0 +1,33 @@
+BORROWBUDDY - TASK ASSIGNMENT
+MEMBER: PRIYADHARSHINI
+ROLE: FRONTEND / USER INTERFACE
+
+RESPONSIBILITIES
+1. Set up the React frontend structure and reusable layout.
+2. Build the home page and main navigation.
+3. Build login and registration screens.
+4. Build item browse/listing screens with search and filters.
+5. Build the user dashboard for listed items and borrowing activity.
+6. Make pages responsive for desktop and mobile.
+7. Connect screens to backend APIs once the API contract is ready.
+
+SUGGESTED FILE AREA
+frontend/src/components/
+frontend/src/pages/
+frontend/src/styles/
+frontend/src/App.jsx
+
+ACCEPTANCE CRITERIA
+- Navigation works between pages.
+- Forms show clear validation and error messages.
+- Item listings use API data, not hard-coded demo data.
+- Dashboard shows the signed-in user's activity.
+- Layout works on mobile and desktop.
+- Add/update tests for important UI behaviour.
+
+WORKFLOW
+Branch: priya/frontend-ui
+Commit only frontend-related changes.
+Open a pull request to main for review.
+
+STATUS: NOT STARTED
