@@ -366,6 +366,25 @@ def create_app(test_config=None):
         db.commit()
         return redirect(url_for("dashboard"))
 
+    @app.post("/requests/<int:request_id>/cancel")
+    @login_required
+    def cancel_borrow_request(request_id):
+        db = get_db()
+        borrow_request = db.execute(
+            "SELECT borrower_id, status FROM borrow_requests WHERE id = ?", (request_id,)
+        ).fetchone()
+        if not borrow_request:
+            abort(404)
+        if borrow_request["borrower_id"] != get_current_user()["id"]:
+            abort(403)
+        if borrow_request["status"] != "pending":
+            flash("Only pending requests can be cancelled.", "error")
+        else:
+            db.execute("DELETE FROM borrow_requests WHERE id = ?", (request_id,))
+            db.commit()
+            flash("Your pending borrow request was cancelled.", "success")
+        return redirect(url_for("dashboard"))
+
     @app.get("/dashboard")
     @login_required
     def dashboard():
