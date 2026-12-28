@@ -30,7 +30,7 @@ Branch: priya/frontend-ui
 Commit only frontend-related changes.
 Open a pull request to main for review.
 
-STATUS: IMPLEMENTED IN PR #1 (OPEN)
+STATUS: FRONTEND SCOPE IMPLEMENTED AND MERGED IN PR #1; DASHBOARD ACTIVITY ENHANCEMENT IN PR #2
 
 IMPLEMENTED
 - React + Vite frontend setup and responsive layout.
@@ -40,15 +40,15 @@ IMPLEMENTED
 - Category filter for API-returned listings.
 - Unit tests for item response normalization and dashboard summary handling.
 - CI workflow runs unit tests and the production build without requiring a committed lockfile.
-- User dashboard connected to the documented API endpoint.
+- User dashboard connected to the documented API endpoint; displays both listings and borrow-request activity, with useful empty states.
 - Shared API client and frontend setup/API contract documentation.
 - GitHub Actions frontend production-build workflow.
 
 PENDING DEPENDENCY
-- Confirm backend route/response contracts with Ashwini before end-to-end API verification.
-- Run and pass the GitHub Actions build; local build could not be run in this environment because network DNS was unavailable.
+- End-to-end API verification remains dependent on the backend API contract and availability. No Ashwini or Dhivya files are changed by this frontend-only update.
 
-PR: https://github.com/priyadharshiniyuvaraj1491926-max/BorrowBuddy/pull/1
+PR #1 (merged): https://github.com/priyadharshiniyuvaraj1491926-max/BorrowBuddy/pull/1
+PR #2 (dashboard activity enhancement): https://github.com/priyadharshiniyuvaraj1491926-max/BorrowBuddy/pull/2 (open; awaiting CI verification).
 
 MANDATORY PROJECT REQUIREMENT
 The team must complete at least 30 meaningful Git commits and 30 pull requests for this project. These are project-wide minimum targets, not empty or duplicate activity. Every commit must contain a genuine, relevant change; every pull request must contain a meaningful feature, fix, test, or documentation contribution and be reviewed before merging.

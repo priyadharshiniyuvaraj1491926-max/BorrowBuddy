@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, Route, Routes, useNavigate } from 'react-router-dom';
 import { api } from './api.js';
-import { getDashboardSummary, normalizeItems } from './data.js';
+import { getDashboardSummary, getRequestDisplay, normalizeItems } from './data.js';
 
 function Layout({ children }) {
   const [signedIn, setSignedIn] = useState(Boolean(localStorage.getItem('borrowbuddy_token')));
@@ -35,7 +35,7 @@ function Dashboard() {
  if(error)return <section className="page wrap"><div className="notice" role="alert"><h2>Dashboard unavailable</h2><p>{error}</p><p>Check that the backend API is running and its dashboard route is configured.</p></div></section>;
  if(!data)return <section className="page wrap"><p className="muted">Loading your dashboard…</p></section>;
  const { user, listings, requests } = getDashboardSummary(data);
- return <section className="page wrap"><p className="eyebrow">Your BorrowBuddy</p><h1>Hello, {user.name||'there'}.</h1><p className="lead">Here’s a snapshot of your sharing activity.</p><div className="stats-grid"><div className="stat-card"><span>My listings</span><strong>{listings.length}</strong></div><div className="stat-card"><span>Borrow requests</span><strong>{requests.length}</strong></div></div><h2 className="section-heading">Your listed items</h2>{listings.length?<div className="simple-list">{listings.map(item=><div key={item.id}><strong>{item.title}</strong><span>{item.status||'Listed'}</span></div>)}</div>:<div className="empty-state"><h2>No listings yet</h2><p>Your items will appear here when you list them.</p></div>}</section>;
+ return <section className="page wrap"><p className="eyebrow">Your BorrowBuddy</p><h1>Hello, {user.name||'there'}.</h1><p className="lead">Here’s a snapshot of your sharing activity.</p><div className="stats-grid"><div className="stat-card"><span>My listings</span><strong>{listings.length}</strong></div><div className="stat-card"><span>Borrow requests</span><strong>{requests.length}</strong></div></div><h2 className="section-heading">Your listed items</h2>{listings.length?<div className="simple-list">{listings.map(item=><div key={item.id}><strong>{item.title}</strong><span>{item.status||'Listed'}</span></div>)}</div>:<div className="empty-state"><h2>No listings yet</h2><p>Your items will appear here when you list them.</p></div>}<h2 className="section-heading">Borrow requests</h2>{requests.length?<div className="simple-list">{requests.map((request,index)=>{const display=getRequestDisplay(request);return <div key={request.id??index}><strong>{display.title}</strong><span>{display.status}</span></div>;})}</div>:<div className="empty-state"><h2>No borrow requests yet</h2><p>Requests for your items will appear here when someone wants to borrow them.</p></div>}</section>;
 }
 export default function App() {
  const navigate=useNavigate(); const [authVersion,setAuthVersion]=useState(0);
