@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="BorrowBuddy helps people share useful everyday items.">
+  <title>{% block title %}BorrowBuddy{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="site-header"><a class="brand" href="{{ url_for('index') }}"><span class="brand-mark">b</span> BorrowBuddy</a>
+<nav aria-label="Main navigation"><a href="{{ url_for('items') }}">Explore</a>{% if current_user %}<a href="{{ url_for('dashboard') }}">Dashboard</a><a href="{{ url_for('item_new') }}">List an item</a>{% endif %}</nav>
+<div class="nav-actions">{% if current_user %}<span class="welcome">Hi, {{ current_user.name }}</span><form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="button button-light" type="submit">Sign out</button></form>{% else %}<a class="button button-light" href="{{ url_for('login') }}">Log in</a><a class="button" href="{{ url_for('register') }}">Join free</a>{% endif %}</div>
+</header>
+<main>{% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}<div class="flash-wrap">{% for category, message in messages %}<p class="flash {{ category }}" role="status">{{ message }}</p>{% endfor %}</div>{% endif %}{% endwith %}{% block content %}{% endblock %}</main>
+<footer><strong>BorrowBuddy</strong><span>Share more. Own less.</span></footer>
+</body></html>
