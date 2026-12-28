@@ -79,6 +79,14 @@ class BorrowBuddyTemplateTests(unittest.TestCase):
         detail = self.client.get("/items/1?q=Physics&category=Books")
         self.assertIn(b'href="/items?q=Physics&amp;category=Books"', detail.data)
 
+    def test_member_profile_listings_link_to_item_details(self):
+        self.register()
+        self.add_item("Profile Linked Book", "Books")
+        response = self.client.get("/members/1")
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(b'href="/items/1"', response.data)
+        self.assertIn(b"Profile Linked Book", response.data)
+
     def test_item_detail_links_to_the_owners_public_profile(self):
         self.register()
         self.add_item("Owner Profile Test Item", "Books")
