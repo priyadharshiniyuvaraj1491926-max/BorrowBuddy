@@ -177,6 +177,18 @@ def create_app(test_config=None):
         categories = get_db().execute("SELECT DISTINCT category FROM items ORDER BY category").fetchall()
         return render_template("items.html", items=rows, categories=categories, query=query, category=category)
 
+    @app.get("/items/<int:item_id>")
+    def item_detail(item_id):
+        item = get_db().execute(
+            """SELECT items.*, users.name AS owner_name
+               FROM items JOIN users ON users.id = items.owner_id
+               WHERE items.id = ?""",
+            (item_id,),
+        ).fetchone()
+        if not item:
+            abort(404)
+        return render_template("item_detail.html", item=item)
+
     @app.route("/items/new", methods=["GET", "POST"])
     @login_required
     def item_new():
