@@ -30,3 +30,8 @@ button:disabled,.button[aria-disabled="true"]{opacity:.55;cursor:not-allowed}
 
 
 .listing-count{font:600 14px 'DM Sans',sans-serif;color:#72847d;vertical-align:middle}
+
+.status-pending{background:#fff1d9;color:#805313}
+.status-accepted{background:#e3f3e8;color:#236344}
+.status-rejected{background:#fce9e6;color:#943e32}
+.status-returned{background:#e9eff8;color:#3f5d82}
