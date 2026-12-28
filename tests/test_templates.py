@@ -79,6 +79,12 @@ class BorrowBuddyTemplateTests(unittest.TestCase):
         detail = self.client.get("/items/1?q=Physics&category=Books")
         self.assertIn(b'href="/items?q=Physics&amp;category=Books"', detail.data)
 
+    def test_member_profile_shows_join_date(self):
+        self.register()
+        response = self.client.get("/members/1")
+        self.assertIn(b"Member since", response.data)
+        self.assertRegex(response.data, rb"Member since [0-9]{4}-[0-9]{2}-[0-9]{2}")
+
     def test_member_profile_listings_link_to_item_details(self):
         self.register()
         self.add_item("Profile Linked Book", "Books")
