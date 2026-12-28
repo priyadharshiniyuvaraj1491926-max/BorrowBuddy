@@ -59,8 +59,7 @@ def create_app(test_config=None):
                 borrower_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
                 status TEXT NOT NULL DEFAULT 'pending'
                     CHECK(status IN ('pending','accepted','rejected','returned')),
-                created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
-                UNIQUE(item_id, borrower_id, status)
+                created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
             );
         """)
         db.commit()
