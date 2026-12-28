@@ -111,6 +111,7 @@ class BorrowBuddyTemplateTests(unittest.TestCase):
         response = self.client.get("/dashboard")
         self.assertEqual(response.status_code, 200)
         self.assertIn(b"Borrowable Drawing Kit", response.data)
+        self.assertIn(b'href="/items/1"', response.data)
         self.assertIn(b"No borrow requests yet", response.data)
 
     def test_signed_out_dashboard_redirects_to_login(self):
