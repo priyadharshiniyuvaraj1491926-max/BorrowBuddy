@@ -67,6 +67,15 @@ def create_app(test_config=None):
     with app.app_context():
         init_db()
 
+    @app.after_request
+    def add_security_headers(response):
+        # Browser-side protections for the server-rendered application.
+        response.headers.setdefault("X-Content-Type-Options", "nosniff")
+        response.headers.setdefault("X-Frame-Options", "DENY")
+        response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
+        response.headers.setdefault("Permissions-Policy", "camera=(), microphone=(), geolocation=()")
+        return response
+
     @app.before_request
     def protect_forms():
         if request.method == "POST":
