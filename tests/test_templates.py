@@ -80,6 +80,15 @@ class BorrowBuddyTemplateTests(unittest.TestCase):
         self.assertIn(b"Physics Reference Book", response.data)
         self.assertNotIn(b"Scientific Calculator", response.data)
 
+    def test_filtered_explore_page_offers_a_clear_filters_link(self):
+        self.register()
+        self.add_item("Physics Guide", "Books")
+        response = self.client.get("/items?q=Physics&category=Books")
+        self.assertIn(b"Clear filters", response.data)
+        self.assertIn(b'href="/items"', response.data)
+        clean = self.client.get("/items")
+        self.assertNotIn(b"Clear filters", clean.data)
+
     def test_dashboard_shows_real_listing_and_empty_request_state(self):
         self.register()
         self.add_item("Borrowable Drawing Kit", "Art")
