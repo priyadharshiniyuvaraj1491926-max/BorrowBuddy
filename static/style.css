@@ -8,3 +8,11 @@
 :focus-visible{outline:3px solid #267d61;outline-offset:3px}
 button:disabled,.button[aria-disabled="true"]{opacity:.55;cursor:not-allowed}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* Clear, touch-friendly navigation for paginated item results */
+.pagination{display:flex;align-items:center;justify-content:center;gap:18px;margin:30px 0;padding:14px;border:1px solid #e5eee8;border-radius:14px;background:#fff;color:#60756d;font-size:14px}
+.pagination a{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:9px;background:#edf4ef;color:#176b57;font-weight:700}
+.pagination a:hover{background:#dcece1;text-decoration:none}
+.pagination a:focus-visible{outline:3px solid #267d61;outline-offset:3px}
+@media(max-width:480px){.pagination{gap:10px;flex-wrap:wrap}.pagination a{min-height:44px}}
