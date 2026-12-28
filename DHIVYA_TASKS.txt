@@ -1,0 +1,30 @@
+BORROWBUDDY - TASK ASSIGNMENT
+MEMBER: DHIVYA
+ROLE: ITEM MANAGEMENT / BORROWING WORKFLOW
+
+RESPONSIBILITIES
+1. Implement adding items with title, description, category, condition, and availability.
+2. Implement edit and delete for the item owner.
+3. Implement available-item browsing and item-detail workflow in the assigned feature area.
+4. Implement sending a borrow request for an available item.
+5. Implement owner actions to accept or reject requests.
+6. Track request states: pending, accepted, rejected, borrowed, and returned.
+7. Implement return confirmation and coordinate API integration with the backend owner.
+
+SUGGESTED FILE AREA
+Agree exact folder boundaries with the team before coding. Keep item-management and borrowing features in separate modules.
+
+ACCEPTANCE CRITERIA
+- Only the owner can edit or delete their listing.
+- Unavailable items cannot receive new active borrow requests.
+- The item owner can accept or reject requests.
+- Request status changes are reflected consistently.
+- Return status is recorded and visible to relevant users.
+- Add tests for permissions and request state transitions.
+
+WORKFLOW
+Branch: dhivya/borrowing-workflow
+Commit only item-management and borrowing-workflow changes.
+Open a pull request to main for review.
+
+STATUS: NOT STARTED
