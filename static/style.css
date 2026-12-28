@@ -16,3 +16,10 @@ button:disabled,.button[aria-disabled="true"]{opacity:.55;cursor:not-allowed}
 .pagination a:hover{background:#dcece1;text-decoration:none}
 .pagination a:focus-visible{outline:3px solid #267d61;outline-offset:3px}
 @media(max-width:480px){.pagination{gap:10px;flex-wrap:wrap}.pagination a{min-height:44px}}
+
+
+/* Consistent status labels for item availability */
+.status-badge{display:inline-flex;align-items:center;padding:5px 10px;border-radius:999px;background:#edf1ed;color:#526b63;font-size:12px;font-weight:700}
+.status-available{background:#e3f3e8;color:#236344}
+.status-borrowed{background:#fff1d9;color:#805313}
+.status-unavailable{background:#f1eeee;color:#6d5555}
