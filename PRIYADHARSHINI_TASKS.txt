@@ -37,6 +37,9 @@ IMPLEMENTED
 - Home page and main navigation.
 - Login and registration screens with validation and API calls.
 - Item search/listing screen with API-backed loading, error, and empty states.
+- Category filter for API-returned listings.
+- Unit tests for item response normalization and dashboard summary handling.
+- CI workflow runs unit tests and the production build without requiring a committed lockfile.
 - User dashboard connected to the documented API endpoint.
 - Shared API client and frontend setup/API contract documentation.
 - GitHub Actions frontend production-build workflow.
