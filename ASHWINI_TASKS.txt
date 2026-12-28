@@ -1,37 +1,47 @@
 BORROWBUDDY - TASK ASSIGNMENT
 MEMBER: ASHWINI
-ROLE: BACKEND / DATABASE / API
+ROLE: FLASK BACKEND / DATABASE
+
+PROJECT ARCHITECTURE RULE
+No REST APIs, JSON API endpoints, fetch, Axios, or separate frontend-to-backend API calls. Use one Flask application with normal page routes, server-side Python logic, Jinja templates, and SQLite.
 
 RESPONSIBILITIES
-1. Set up the Python Flask backend application.
-2. Configure SQLite connection and database schema.
-3. Create user registration and login endpoints.
-4. Create item endpoints for listing, viewing, creating, updating, and deleting items.
-5. Create borrow-request endpoints and request status updates.
-6. Add server-side validation and consistent API error responses.
-7. Add backend tests for authentication, item permissions, and borrowing workflows.
-8. Document API routes and request/response formats for frontend integration.
+1. Set up the Flask application and application configuration.
+2. Configure SQLite and define database schema/models for users, items, and borrow requests.
+3. Implement registration and login using normal HTML form submissions and Flask sessions.
+4. Implement logout and authentication/authorization helpers.
+5. Provide shared database access and service functions for the item/borrowing feature modules.
+6. Implement server-side validation, safe error handling, and flash messages.
+7. Coordinate route and module boundaries with Priya and Dhivya.
+8. Add backend tests for authentication, database constraints, and authorization.
+9. Document setup, database initialization, and normal page routes (not API contracts).
 
 SUGGESTED FILE AREA
-backend/app/
-backend/tests/
-backend/requirements.txt
+app/__init__.py
+app/config.py
+app/models/
+app/auth/
+app/database.py
+tests/
+requirements.txt
+run.py
 
 ACCEPTANCE CRITERIA
 - Flask app starts using documented instructions.
-- Database tables and relationships are created reliably.
+- SQLite tables and relationships initialize reliably.
 - Passwords are stored as secure hashes, never plain text.
-- Protected endpoints require authentication.
-- Users cannot modify another user's items or requests without permission.
-- Invalid input returns clear 4xx responses.
+- Protected page routes require an authenticated session.
+- Users cannot modify another user's items or requests.
+- Forms use CSRF protection where configured and validate input server-side.
+- No REST/JSON API endpoints are added.
 - Automated backend tests pass.
 
 WORKFLOW
-Branch: ashwini/backend-api
-Commit only backend, database, and API-related changes.
+Branch: ashwini/flask-database
+Commit only core Flask, authentication, and database changes.
 Open a pull request to main for review.
 
 STATUS: NOT STARTED
 
 MANDATORY PROJECT REQUIREMENT
-The team must complete at least 30 meaningful Git commits and 30 pull requests for this project. These are project-wide minimum targets, not empty or duplicate activity. Every commit must contain a genuine, relevant change; every pull request must contain a meaningful feature, fix, test, or documentation contribution and be reviewed before merging.
+The team must complete at least 30 meaningful Git commits and 30 meaningful pull requests project-wide. No empty, duplicate, or artificial activity. Each PR must contain a genuine feature, fix, test, or documentation change and be reviewed.
