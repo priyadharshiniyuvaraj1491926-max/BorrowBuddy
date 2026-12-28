@@ -27,3 +27,6 @@ button:disabled,.button[aria-disabled="true"]{opacity:.55;cursor:not-allowed}
 
 /* Keep owner-provided paragraph breaks readable on item details */
 .item-detail .lead{white-space:pre-line}
+
+
+.listing-count{font:600 14px 'DM Sans',sans-serif;color:#72847d;vertical-align:middle}
