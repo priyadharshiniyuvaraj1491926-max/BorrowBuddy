@@ -23,3 +23,7 @@ button:disabled,.button[aria-disabled="true"]{opacity:.55;cursor:not-allowed}
 .status-available{background:#e3f3e8;color:#236344}
 .status-borrowed{background:#fff1d9;color:#805313}
 .status-unavailable{background:#f1eeee;color:#6d5555}
+
+
+/* Keep owner-provided paragraph breaks readable on item details */
+.item-detail .lead{white-space:pre-line}
