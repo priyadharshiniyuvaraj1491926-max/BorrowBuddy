@@ -118,6 +118,14 @@ class BorrowBuddyTemplateTests(unittest.TestCase):
         self.assertEqual(response.status_code, 302)
         self.assertIn("/login", response.headers["Location"])
 
+    def test_registration_password_guidance_matches_server_validation(self):
+        response = self.client.get("/register")
+        self.assertIn(b'minlength="12"', response.data)
+        self.assertIn(b'maxlength="128"', response.data)
+        self.assertIn(b"12", response.data)
+        login = self.client.get("/login")
+        self.assertNotIn(b"12-128 characters", login.data)
+
     def test_navigation_and_forms_use_regular_page_routes(self):
         response = self.client.get("/")
         self.assertIn(b'href="/items"', response.data)
