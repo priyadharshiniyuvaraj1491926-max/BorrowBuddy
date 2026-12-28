@@ -7,7 +7,8 @@ React + Vite user interface for BorrowBuddy.
 2. From this directory run `npm install`.
 3. Copy `.env.example` to `.env` and set `VITE_API_URL` to the Flask API base URL.
 4. Run `npm run dev` and open the local URL printed by Vite.
-5. Run `npm run build` to verify the production build.
+5. Run `npm test` to execute the data-shape unit tests.
+6. Run `npm run build` to verify the production build.
 
 ## API contract expected
 - `POST /auth/register` — { name, email, password }, returns { token } or { access_token }.
