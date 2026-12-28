@@ -17,6 +17,7 @@ class BorrowBuddyTestCase(unittest.TestCase):
 
     def token(self, client=None):
         client = client or self.client
+        client.get("/")
         with client.session_transaction() as session:
             return session["_csrf_token"]
 
