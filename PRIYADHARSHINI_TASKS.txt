@@ -2,53 +2,41 @@ BORROWBUDDY - TASK ASSIGNMENT
 MEMBER: PRIYADHARSHINI
 ROLE: FRONTEND / USER INTERFACE
 
+PROJECT ARCHITECTURE RULE
+Do not use REST APIs, JSON API endpoints, fetch, Axios, or separate frontend-to-backend API calls. The application must use Flask server-rendered pages with HTML, CSS, JavaScript, and SQLite. Forms submit to normal Flask routes; Flask renders the resulting pages.
+
 RESPONSIBILITIES
-1. Set up the React frontend structure and reusable layout.
-2. Build the home page and main navigation.
-3. Build login and registration screens.
-4. Build item browse/listing screens with search and filters.
-5. Build the user dashboard for listed items and borrowing activity.
-6. Make pages responsive for desktop and mobile.
-7. Connect screens to backend APIs once the API contract is ready.
+1. Build reusable Jinja layouts, navigation, and page structure.
+2. Build home, login, and registration screens.
+3. Build responsive UI for item browsing, search, and category filtering using normal page requests/query parameters.
+4. Build dashboard pages using data supplied by Flask template rendering.
+5. Build accessible form validation and clear success/error/empty states.
+6. Keep CSS and JavaScript focused on presentation; do not make network API calls.
+7. Add UI/template tests where practical.
 
 SUGGESTED FILE AREA
-frontend/src/components/
-frontend/src/pages/
-frontend/src/styles/
-frontend/src/App.jsx
+templates/base.html
+templates/auth/
+templates/dashboard/
+static/css/
+static/js/
+app/templates/ (only if the team agrees to this single template root)
 
 ACCEPTANCE CRITERIA
-- Navigation works between pages.
-- Forms show clear validation and error messages.
-- Item listings use API data, not hard-coded demo data.
-- Dashboard shows the signed-in user's activity.
+- Navigation uses normal Flask page routes.
+- Forms submit to Flask routes and return rendered HTML pages.
+- No fetch, Axios, REST API, or JSON API dependency exists.
+- Item and dashboard pages render server-provided database records, not hard-coded demo data.
 - Layout works on mobile and desktop.
-- Add/update tests for important UI behaviour.
+- Important form and page behaviour has tests.
 
 WORKFLOW
 Branch: priya/frontend-ui
-Commit only frontend-related changes.
+Commit only frontend/template/style changes agreed by the team.
 Open a pull request to main for review.
 
-STATUS: PRIYADHARSHINI FRONTEND SCOPE COMPLETE; PR #1 AND PR #2 MERGED
-
-IMPLEMENTED
-- React + Vite frontend setup and responsive layout.
-- Home page and main navigation.
-- Login and registration screens with validation and API calls.
-- Item search/listing screen with API-backed loading, error, and empty states.
-- Category filter for API-returned listings.
-- Unit tests for item response normalization and dashboard summary handling.
-- CI workflow runs unit tests and the production build without requiring a committed lockfile.
-- User dashboard connected to the documented API endpoint; displays both listings and borrow-request activity, with useful empty states.
-- Shared API client and frontend setup/API contract documentation.
-- GitHub Actions frontend production-build workflow.
-
-PENDING DEPENDENCY
-- End-to-end API verification remains dependent on the backend API contract and availability. No Ashwini or Dhivya files are changed by this frontend-only update.
-
-PR #1 (merged): https://github.com/priyadharshiniyuvaraj1491926-max/BorrowBuddy/pull/1
-PR #2 (dashboard activity enhancement, merged): https://github.com/priyadharshiniyuvaraj1491926-max/BorrowBuddy/pull/2
+STATUS
+Previous React/API-based frontend work must be reviewed and refactored to match this no-API architecture before it can be considered integrated. Do not claim API integration is complete.
 
 MANDATORY PROJECT REQUIREMENT
-The team must complete at least 30 meaningful Git commits and 30 pull requests for this project. These are project-wide minimum targets, not empty or duplicate activity. Every commit must contain a genuine, relevant change; every pull request must contain a meaningful feature, fix, test, or documentation contribution and be reviewed before merging.
+The team must complete at least 30 meaningful Git commits and 30 meaningful pull requests project-wide. No empty, duplicate, or artificial activity. Each PR must contain a genuine feature, fix, test, or documentation change and be reviewed.
