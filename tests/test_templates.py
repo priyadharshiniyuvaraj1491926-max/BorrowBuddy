@@ -130,6 +130,8 @@ class BorrowBuddyTemplateTests(unittest.TestCase):
         self.assertIn("@media(max-width:760px)", content)
         self.assertIn(":focus-visible", content)
         self.assertIn("prefers-reduced-motion", content)
+        self.assertIn(".pagination{", content)
+        self.assertIn("min-height:44px", content)
 
 
 if __name__ == "__main__":
