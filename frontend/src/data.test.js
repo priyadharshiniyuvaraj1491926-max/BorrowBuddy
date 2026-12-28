@@ -28,3 +28,17 @@ test('getDashboardSummary safely defaults missing collections', () => {
   assert.equal(summary.listingCount, 0);
   assert.equal(summary.requestCount, 0);
 });
+
+test('getDashboardSummary accepts the borrow_requests API alias', () => {
+  const summary = getDashboardSummary({ borrow_requests: [{ id: 3 }] });
+  assert.equal(summary.requestCount, 1);
+});
+
+test('getRequestDisplay uses item details and safe status defaults', async () => {
+  const { getRequestDisplay } = await import('./data.js');
+  assert.deepEqual(getRequestDisplay({ item: { title: 'Camera' }, status: 'approved' }), {
+    title: 'Camera',
+    status: 'approved'
+  });
+  assert.deepEqual(getRequestDisplay({}), { title: 'Borrow request', status: 'Pending' });
+});
