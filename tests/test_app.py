@@ -126,6 +126,42 @@ class BorrowBuddyTestCase(unittest.TestCase):
         response = self.client.post("/register", data={"name": "Bad", "email": "bad@example.com", "password": "password123"})
         self.assertEqual(response.status_code, 400)
 
+    def test_rejected_borrow_request_can_be_submitted_again(self):
+        self.register("Owner", "owner@example.com")
+        self.client.post("/items/new", data={
+            "csrf_token": self.token(), "title": "Desk lamp", "category": "Home"
+        })
+        with self.app.app_context():
+            from flask import current_app
+            import sqlite3
+            db = sqlite3.connect(current_app.config["DATABASE"])
+            item_id = db.execute("SELECT id FROM items").fetchone()[0]
+            db.close()
+        borrower = self.app.test_client()
+        borrower.post("/register", data={
+            "csrf_token": self.token(borrower), "name": "Borrower", "email": "borrower@example.com",
+            "password": "securepass123"
+        })
+        borrower.post(f"/items/{item_id}/request", data={"csrf_token": self.token(borrower)})
+        with self.app.app_context():
+            from flask import current_app
+            import sqlite3
+            db = sqlite3.connect(current_app.config["DATABASE"])
+            request_id = db.execute("SELECT id FROM borrow_requests").fetchone()[0]
+            db.close()
+        self.client.post(f"/requests/{request_id}/reject", data={"csrf_token": self.token()})
+        response = borrower.post(f"/items/{item_id}/request", data={
+            "csrf_token": self.token(borrower)
+        }, follow_redirects=True)
+        self.assertIn(b"Your borrow request has been sent", response.data)
+        with self.app.app_context():
+            from flask import current_app
+            import sqlite3
+            db = sqlite3.connect(current_app.config["DATABASE"])
+            count = db.execute("SELECT COUNT(*) FROM borrow_requests WHERE borrower_id=2").fetchone()[0]
+            db.close()
+        self.assertEqual(count, 2)
+
 
 if __name__ == "__main__":
     unittest.main()
