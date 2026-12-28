@@ -7,7 +7,7 @@
     <p class="eyebrow">{{ item.category }}</p>
     <h1>{{ item.title }}</h1>
     <p class="lead">{{ item.description or "The owner has not added a description yet." }}</p>
-    <p class="muted">Shared by {{ item.owner_name }}</p>
+    <p class="muted">Shared by <a href="{{ url_for('member_profile', user_id=item.owner_id) }}">{{ item.owner_name }}</a></p>
     <p><strong>Availability:</strong> {{ item.status|title }}</p>
     {% if item.status == "available" and current_user and current_user.id != item.owner_id %}
       <form method="post" action="{{ url_for('borrow_request', item_id=item.id) }}">
