@@ -55,7 +55,9 @@ class BorrowBuddyTemplateTests(unittest.TestCase):
         self.add_item("Real Physics Book", "Books", "Semester reference")
         response = self.client.get("/")
         self.assertIn(b"Real Physics Book", response.data)
-        self.assertIn(b"Shared by Priya", response.data)
+        self.assertIn(b"Shared by", response.data)
+        self.assertIn(b"/members/1", response.data)
+        self.assertIn(b">Priya</a>", response.data)
         self.assertNotIn(b"Sample Item", response.data)
 
     def test_item_search_and_category_filter_render_matching_records(self):
