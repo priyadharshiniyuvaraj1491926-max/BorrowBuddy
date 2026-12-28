@@ -79,6 +79,13 @@ class BorrowBuddyTemplateTests(unittest.TestCase):
         detail = self.client.get("/items/1?q=Physics&category=Books")
         self.assertIn(b'href="/items?q=Physics&amp;category=Books"', detail.data)
 
+    def test_item_detail_displays_a_semantic_availability_badge(self):
+        self.register()
+        self.add_item("Availability Badge Item", "Books")
+        response = self.client.get("/items/1")
+        self.assertIn(b'class="status-badge status-available"', response.data)
+        self.assertIn(b">Available</span>", response.data)
+
     def test_item_detail_links_to_the_owners_public_profile(self):
         self.register()
         self.add_item("Owner Profile Test Item", "Books")
