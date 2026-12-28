@@ -96,42 +96,6 @@ def create_app(test_config=None):
             return view(*args, **kwargs)
         return wrapped
 
-    @app.get("/")            );
-        """)
-        db.commit()
-
-    with app.app_context():
-        init_db()
-
-    @app.before_request
-    def protect_forms():
-        if request.method == "POST":
-            supplied = request.form.get("csrf_token", "")
-            expected = session.get("_csrf_token", "")
-            if not expected or not secrets.compare_digest(supplied, expected):
-                abort(400, description="Your form session expired. Please reload and try again.")
-
-    @app.context_processor
-    def inject_template_values():
-        if "_csrf_token" not in session:
-            session["_csrf_token"] = secrets.token_urlsafe(32)
-        return {"csrf_token": session["_csrf_token"], "current_user": get_current_user()}
-
-    def get_current_user():
-        user_id = session.get("user_id")
-        if not user_id:
-            return None
-        return get_db().execute("SELECT id, name, email FROM users WHERE id = ?", (user_id,)).fetchone()
-
-    def login_required(view):
-        @wraps(view)
-        def wrapped(*args, **kwargs):
-            if not get_current_user():
-                flash("Please log in to continue.", "error")
-                return redirect(url_for("login"))
-            return view(*args, **kwargs)
-        return wrapped
-
     @app.get("/")
     def index():
         featured = get_db().execute(
