@@ -60,6 +60,17 @@ class BorrowBuddyTemplateTests(unittest.TestCase):
         self.assertIn(b">Priya</a>", response.data)
         self.assertNotIn(b"Sample Item", response.data)
 
+    def test_home_and_explore_cards_link_to_server_rendered_item_details(self):
+        self.register()
+        self.add_item("Linked Study Guide", "Books")
+        home = self.client.get("/")
+        explore = self.client.get("/items")
+        self.assertIn(b'href="/items/1"', home.data)
+        self.assertIn(b'href="/items/1"', explore.data)
+        detail = self.client.get("/items/1")
+        self.assertEqual(detail.status_code, 200)
+        self.assertIn(b"Linked Study Guide", detail.data)
+
     def test_item_search_and_category_filter_render_matching_records(self):
         self.register()
         self.add_item("Physics Reference Book", "Books", "First year notes")
