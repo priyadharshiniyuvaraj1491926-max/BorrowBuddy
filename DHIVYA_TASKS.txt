@@ -2,25 +2,32 @@ BORROWBUDDY - TASK ASSIGNMENT
 MEMBER: DHIVYA
 ROLE: ITEM MANAGEMENT / BORROWING WORKFLOW
 
+PROJECT ARCHITECTURE RULE
+Do not create or use REST APIs, JSON API endpoints, fetch, Axios, or frontend-to-backend API calls. Implement the workflow through normal Flask routes, server-side Python logic, Jinja-rendered HTML, and SQLite persistence.
+
 RESPONSIBILITIES
-1. Implement adding items with title, description, category, condition, and availability.
-2. Implement edit and delete for the item owner.
-3. Implement available-item browsing and item-detail workflow in the assigned feature area.
-4. Implement sending a borrow request for an available item.
+1. Implement add-item forms and normal Flask POST routes.
+2. Implement edit and delete operations with owner-only permission checks.
+3. Implement item browsing, search, category filtering, and item detail pages using normal page requests.
+4. Implement borrow-request submission through standard HTML forms.
 5. Implement owner actions to accept or reject requests.
-6. Track request states: pending, accepted, rejected, borrowed, and returned.
-7. Implement return confirmation and coordinate API integration with the backend owner.
+6. Track pending, accepted, rejected, borrowed, returned, and overdue states as appropriate.
+7. Implement return confirmation and update rendered pages after each action.
+8. Add tests for permissions and request state transitions.
 
 SUGGESTED FILE AREA
-Agree exact folder boundaries with the team before coding. Keep item-management and borrowing features in separate modules.
+Agree exact module boundaries with Ashwini before coding.
+Suggested feature modules: app/items/ and app/borrowing/; feature templates under templates/items/ and templates/borrowing/.
+Do not edit Priya's shared layout files or Ashwini's core database/auth files without agreement.
 
 ACCEPTANCE CRITERIA
 - Only the owner can edit or delete their listing.
 - Unavailable items cannot receive new active borrow requests.
-- The item owner can accept or reject requests.
-- Request status changes are reflected consistently.
+- Owners can accept or reject requests.
+- Status changes persist in SQLite and appear after normal page reloads.
 - Return status is recorded and visible to relevant users.
-- Add tests for permissions and request state transitions.
+- No REST/JSON API or browser fetch dependency exists.
+- Automated feature tests pass.
 
 WORKFLOW
 Branch: dhivya/borrowing-workflow
@@ -30,4 +37,4 @@ Open a pull request to main for review.
 STATUS: NOT STARTED
 
 MANDATORY PROJECT REQUIREMENT
-The team must complete at least 30 meaningful Git commits and 30 pull requests for this project. These are project-wide minimum targets, not empty or duplicate activity. Every commit must contain a genuine, relevant change; every pull request must contain a meaningful feature, fix, test, or documentation contribution and be reviewed before merging.
+The team must complete at least 30 meaningful Git commits and 30 meaningful pull requests project-wide. No empty, duplicate, or artificial activity. Each PR must contain a genuine feature, fix, test, or documentation change and be reviewed.
