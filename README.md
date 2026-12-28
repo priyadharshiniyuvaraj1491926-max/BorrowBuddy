@@ -4,31 +4,41 @@ BorrowBuddy is a peer-to-peer borrowing platform for classmates, friends, and ne
 
 ## Technology and architecture
 - Application: Python Flask
-- Frontend: HTML, Jinja templates, CSS, and JavaScript
+- Frontend: HTML, Jinja templates, CSS
 - Database: SQLite
 - Rendering: Server-rendered pages through normal Flask routes
 
-**Important: This project must not use REST APIs or JSON API endpoints.** Do not use fetch, Axios, or separate frontend-to-backend API calls. HTML forms submit to normal Flask routes; Flask handles the request, reads/writes SQLite, and renders the next HTML page.
+**No API architecture:** this project does not use REST APIs, JSON API endpoints, fetch, Axios, or separate frontend-to-backend API calls. Forms submit to normal Flask routes; Flask validates requests, updates SQLite, and renders HTML.
 
-## Core features
-- User registration, login, and logout
-- Add, edit, and remove item listings
-- Browse and search available items
-- Send borrow requests
-- Accept or reject incoming requests
-- Track borrowed, returned, and overdue items
-- User dashboard
+## Implemented workflows
+- Registration, login, logout, password hashing, and session authentication
+- CSRF protection for form submissions
+- Create, edit, and delete personal item listings
+- Browse, search, and category-filter available listings
+- Submit borrow requests; owners can accept or reject
+- Mark accepted items as returned
+- Dashboard for personal listings and related borrow requests
+- Ownership/authorization checks and friendly error pages
+
+## Run locally
+1. Install Python 3.10 or newer.
+2. Create and activate a virtual environment.
+3. Install dependencies: `pip install -r requirements.txt`.
+4. Set a strong `SECRET_KEY` environment variable before deployment.
+5. Start the app: `python run.py`.
+6. Open `http://127.0.0.1:5000`.
+
+SQLite database is created automatically under the Flask instance folder. Set `BORROWBUDDY_DATABASE` to choose another database path.
+
+## Run tests
+`python -m unittest discover -s tests -v`
 
 ## Team task allocation
-- **Priyadharshini:** Frontend and server-rendered UI — [PRIYADHARSHINI_TASKS.txt](PRIYADHARSHINI_TASKS.txt)
+- **Priyadharshini:** Server-rendered frontend and page templates — [PRIYADHARSHINI_TASKS.txt](PRIYADHARSHINI_TASKS.txt)
 - **Dhivya:** Item management and borrowing workflow — [DHIVYA_TASKS.txt](DHIVYA_TASKS.txt)
 - **Ashwini:** Flask backend, database, and authentication — [ASHWINI_TASKS.txt](ASHWINI_TASKS.txt)
 
-## Collaboration workflow
-Each member should work on a separate feature branch, commit focused changes, and open a pull request for review. Agree on Flask route names, shared template conventions, and folder boundaries before integration. Do not introduce API contracts.
-
-## Project status
-The team task allocation and no-API architecture are documented. Existing frontend implementation must be checked and aligned with this architecture before claiming end-to-end integration.
+The integrated baseline now includes all three workflow areas. Coordinate subsequent feature ownership and review changes through separate branches and pull requests. Avoid editing another member's feature files without agreement.
 
 ## Contribution requirement
-The team must complete at least 30 meaningful Git commits and 30 meaningful pull requests project-wide. These are project-wide minimum targets, not empty or duplicate activity. Every commit must contain a genuine, relevant change; every pull request must contain a meaningful feature, fix, test, or documentation contribution and be reviewed before merging.
+The team requirement is at least 30 meaningful commits and 30 meaningful pull requests project-wide. These are real contribution targets, not artificial activity. Each PR should contain a genuine feature, fix, test, or documentation change and be reviewed before merging.
